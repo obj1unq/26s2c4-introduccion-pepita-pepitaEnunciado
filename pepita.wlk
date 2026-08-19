@@ -2,7 +2,11 @@ object pepita {
   var energia = 100
   
   method volar(metros) {
-    energia = energia - 10 - (metros / 10)
+    energia = energia - 10 - self.caloriasGastada(metros)
+  }
+
+  method caloriasGastada(_metros) {
+    return _metros / 10
   }
   
   method descansar() {
@@ -32,9 +36,9 @@ object manzana {
     madurez = madurez + 1
   }
   method calorias() {
-    return base * self._multiplicador()
+    return base * self.multiplicador()
   }
-  method _multiplicador() { 
+  method multiplicador() { 
     return if (madurez < 3) madurez else 0
   }
 }
@@ -46,7 +50,11 @@ object pepon {
     energia = energia + alimento.calorias() / 2
   }
   method volar(distancia){
-    energia = energia - 20 - 2*distancia
+    energia = energia - 20 - self.joulesGastados(distancia)
+  }
+
+  method joulesGastados(_distancia) {
+    return 2*_distancia
   }
 
   method cansada(){
